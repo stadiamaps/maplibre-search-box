@@ -1,7 +1,10 @@
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { MapLibreSearchControl } from "../src";
 import { IControl, Map } from "maplibre-gl";
-import { FeaturePropertiesV2 } from "@stadiamaps/api";
+import {
+  FeaturePropertiesV2,
+  FeaturePropertiesV2FromJSON,
+} from "@stadiamaps/api";
 
 describe("search-control", () => {
   // maplibre-gl's Map constructor requires a real WebGL2 context, which jsdom
@@ -347,6 +350,20 @@ describe("search-control", () => {
         zoom: 16,
       });
       expect(camera.jumpTo).not.toHaveBeenCalled();
+    });
+
+    it("flies to the point when the response has a null bounding box", async () => {
+      const [searchControl, camera] = control();
+      const result = FeaturePropertiesV2FromJSON(feature({ bbox: null }));
+
+      expect(result.bbox).toBeNull();
+      await searchControl.onSelected(result);
+
+      expect(camera.flyTo).toHaveBeenCalledWith({
+        center: [-93.2650478, 44.9772995],
+        zoom: 16,
+      });
+      expect(camera.fitBounds).not.toHaveBeenCalled();
     });
 
     it("passes the animation options through to flyTo", async () => {

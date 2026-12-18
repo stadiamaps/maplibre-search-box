@@ -1,5 +1,10 @@
 # Change Log
 
+## v3.2.1
+
+- Feature data passed to callbacks preserves explicit `null` values from the API.
+- A selected result with a point and a `null` bounding box now moves the map to the point.
+
 ## v3.2.0
 
 - Keyboard navigation now scrolls the results list so the highlighted result stays visible. Arrowing past the bottom

@@ -353,7 +353,7 @@ export class MapLibreSearchControl implements IControl {
         console.error("Unexpected place lookup response with zero results");
       }
       await this.onSelected(detail.features[0]);
-    } else if (feature.bbox !== undefined) {
+    } else if (feature.bbox != null) {
       const animation = this.animationOptions();
       this.map.fitBounds(
         [
